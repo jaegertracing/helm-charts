@@ -16,6 +16,9 @@ spec:
   {{- if hasKey .Values.jaeger "replicas" }}
   replicas: {{ .Values.jaeger.replicas }}
   {{- end }}
+  {{- if hasKey .Values.jaeger "revisionHistoryLimit" }}
+  revisionHistoryLimit: {{ .Values.jaeger.revisionHistoryLimit }}
+  {{- end }}
   {{- if .Values.jaeger.strategy }}
   strategy:
     {{- toYaml .Values.jaeger.strategy | nindent 4 }}
