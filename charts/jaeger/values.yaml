@@ -156,6 +156,8 @@ commonAnnotations: {}
 jaeger:
   enabled: true
   replicas: 1
+  # Number of old ReplicaSets to retain. Kubernetes defaults to 10 when unset.
+  # revisionHistoryLimit: 3
   image:
     registry: ""
     repository: jaegertracing/jaeger
